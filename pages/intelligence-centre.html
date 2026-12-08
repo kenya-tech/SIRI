@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,94 +10,40 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
 
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#050907;--surface:#0a120e;--surface-2:#0e1a13;--surface-3:#122219;
-  --green:#00f58a;--green-2:#00bd70;--cyan:#4de8d0;--navy:#102b24;
-  --text:#ecfff4;--muted:#91aa9b;--line:rgba(0,245,138,.16);
-  --glow:0 0 28px rgba(0,245,138,.10);--radius:18px;
-}
+:root{--navy:#172554;--blue:#3157a4;--purple:#7054b5;--bg:#f4f6fb;--white:#fff;--muted:#68748a;--border:#e5e9f1}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:
-  radial-gradient(ellipse at 12% 0%,rgba(0,245,138,.11),transparent 34%),
-  radial-gradient(ellipse at 90% 14%,rgba(77,232,208,.07),transparent 28%),
-  linear-gradient(145deg,#030705,#07110b 55%,#040907);
-  color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  min-height:100vh;overflow-x:hidden
-}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
-  background-image:linear-gradient(rgba(0,245,138,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,138,.045) 1px,transparent 1px);
-  background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-header{position:relative;overflow:hidden;padding:34px max(5%,calc((100% - 1450px)/2));border-bottom:1px solid var(--line);
-  background:linear-gradient(110deg,rgba(5,20,12,.97),rgba(8,31,20,.92) 58%,rgba(5,17,13,.96))}
-header:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(0,245,138,.14);border-radius:50%;
-  right:5%;top:-300px;box-shadow:0 0 0 35px rgba(0,245,138,.025),0 0 0 75px rgba(0,245,138,.018),0 0 75px rgba(0,245,138,.10)}
-header h1{position:relative;margin:0 0 8px;font-size:clamp(27px,4vw,39px);letter-spacing:-1.4px;color:#f2fff7}
-header h1:before{content:"";display:inline-block;width:9px;height:9px;margin:0 13px 5px 0;border-radius:50%;background:var(--green);box-shadow:0 0 18px var(--green)}
-header p{position:relative;margin:0;color:#a8c9b6;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-main{max-width:1480px;margin:auto;padding:25px 24px 70px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px;padding:16px 18px;
-  border:1px solid var(--line);border-radius:16px;background:rgba(8,19,13,.82);box-shadow:var(--glow);backdrop-filter:blur(14px)}
-.topbar strong{font-size:14px;letter-spacing:.04em}
-button,select{padding:11px 15px;border:1px solid rgba(0,245,138,.24);border-radius:10px;background:#0c1a12;color:var(--text);cursor:pointer;font-size:13px;transition:.25s ease}
-button:hover,select:hover{border-color:var(--green);box-shadow:0 0 18px rgba(0,245,138,.12);transform:translateY(-1px)}
-button.primary{background:linear-gradient(120deg,#00b96b,#00e987);color:#031109;border:0;font-weight:800}
-button:disabled{opacity:.55;cursor:wait;transform:none}
-.section-title{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:.02em;margin:34px 0 15px;color:#dffff0}
-.section-title:before{content:"";width:4px;height:19px;border-radius:5px;background:var(--green);box-shadow:0 0 13px var(--green)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.card,.panel{position:relative;min-width:0;background:linear-gradient(145deg,rgba(14,29,20,.96),rgba(7,17,12,.96));
-  border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 12px 35px rgba(0,0,0,.16);overflow:hidden}
-.card:after{content:"";position:absolute;right:-28px;top:-40px;width:105px;height:105px;border-radius:50%;border:1px solid rgba(0,245,138,.11);box-shadow:0 0 0 13px rgba(0,245,138,.025)}
-.card{transition:transform .28s,border-color .28s,box-shadow .28s;animation:rise .65s both}
-.card:hover{transform:translateY(-4px);border-color:rgba(0,245,138,.48);box-shadow:0 15px 38px rgba(0,245,138,.08)}
-.metric-label{color:#9bb8a7;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.metric-value{font-size:clamp(27px,3vw,35px);font-weight:800;letter-spacing:-1px;margin:13px 0 5px;color:var(--green);text-shadow:0 0 20px rgba(0,245,138,.17);font-variant-numeric:tabular-nums}
-.metric-note{font-size:11px;color:#789485}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#202b40}
+header{background:linear-gradient(120deg,#172554,#354f91);color:white;padding:25px 5%}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:0;color:#dce5ff;font-size:14px}
+main{max-width:1250px;margin:auto;padding:25px 18px 50px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+button,select{padding:11px 15px;border:1px solid var(--border);border-radius:8px;background:white;cursor:pointer;font-size:14px}
+button.primary{background:var(--blue);color:white;border:0}
+button:hover{opacity:.88}
+button:disabled{opacity:.55;cursor:wait}
+.section-title{font-size:19px;margin:28px 0 14px;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card,.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:18px;box-shadow:0 3px 12px #182c4d08}
+.metric-label{color:var(--muted);font-size:13px}
+.metric-value{font-size:30px;font-weight:700;margin:12px 0 5px;color:var(--navy)}
+.metric-note{font-size:12px;color:var(--muted)}
 .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.panel h3{font-size:13px;letter-spacing:.035em;margin:0 0 15px;color:#d9f8e5}
+.panel h3{font-size:15px;margin:0 0 15px;color:var(--navy)}
 .chart-wrap{height:270px;position:relative}
 .full{grid-column:1/-1}
 .table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:12px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid rgba(0,245,138,.10)}
-th{background:rgba(0,245,138,.055);color:#aee9c8;font-size:10px;text-transform:uppercase;letter-spacing:.07em}
-td{color:#d5e9dc}
-.status{padding:5px 8px;border-radius:20px;background:rgba(0,245,138,.10);font-size:11px;color:var(--green)}
-.notice{padding:14px 16px;background:rgba(0,245,138,.055);border:1px solid rgba(0,245,138,.13);border-radius:12px;color:#b7d9c4;font-size:12px;margin:14px 0}
-.error{background:rgba(255,55,75,.10);border-color:rgba(255,55,75,.3);color:#ff9da8}
-.muted{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid var(--border)}
+th{background:#f7f8fc;color:#46536b}
+.status{padding:5px 8px;border-radius:20px;background:#edf1fb;font-size:11px}
+.notice{padding:13px;background:#eef3ff;border-radius:9px;color:#354b79;font-size:13px;margin:14px 0}
+.error{background:#fff0f0;color:#9c2929}
+.muted{color:var(--muted);font-size:13px}
 .empty{color:var(--muted);font-size:13px;text-align:center;padding:25px}
 #loading{padding:25px;text-align:center;color:var(--muted)}
-.intel-hero{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;margin:20px 0 28px}
-.intel-core{min-height:190px;display:flex;flex-direction:column;justify-content:space-between;background:
-  radial-gradient(circle at 85% 30%,rgba(0,245,138,.13),transparent 30%),linear-gradient(120deg,#0b1d12,#07110c);
-  border:1px solid rgba(0,245,138,.25);border-radius:20px;padding:24px;position:relative;overflow:hidden}
-.eyebrow{color:var(--green);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
-.intel-core h2{font-size:clamp(22px,3vw,32px);margin:10px 0;letter-spacing:-.8px}
-.intel-core p{color:#9ab8a6;font-size:12px;max-width:650px;line-height:1.7;margin:0}
-.core-orbit{position:absolute;right:8%;top:20%;width:130px;height:130px;border:1px solid rgba(0,245,138,.25);border-radius:50%;animation:orbit 18s linear infinite}
-.core-orbit:before,.core-orbit:after{content:"";position:absolute;inset:15px;border:1px dashed rgba(77,232,208,.35);border-radius:50%}
-.core-orbit:after{inset:42px;background:rgba(0,245,138,.08);box-shadow:0 0 32px rgba(0,245,138,.18)}
-.system-state{display:flex;align-items:center;gap:9px;color:#a9cbb7;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(0,245,138,.6);animation:pulse 1.8s infinite}
-.signal-panel{display:flex;flex-direction:column;justify-content:center;gap:13px}
-.signal-row{display:flex;justify-content:space-between;gap:12px;padding:12px 13px;background:rgba(0,0,0,.18);border:1px solid rgba(0,245,138,.12);border-radius:11px}
-.signal-row span{font-size:11px;color:#91ad9c}.signal-row strong{font-size:12px;color:var(--green);text-align:right}
-.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.insight{padding:16px;border:1px solid rgba(0,245,138,.15);border-radius:14px;background:linear-gradient(140deg,rgba(13,31,20,.95),rgba(7,17,12,.95));min-height:112px}
-.insight .tag{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);font-weight:800}
-.insight p{font-size:12px;line-height:1.65;color:#c2daca;margin:9px 0 0}
-.insight strong{color:#f0fff5}
-#lastUpdated{margin-top:5px}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(0,245,138,0)}100%{box-shadow:0 0 0 0 rgba(0,245,138,0)}}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.intel-hero{grid-template-columns:1fr}.core-orbit{right:8%;}}
-@media(max-width:700px){main{padding:18px 13px 45px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}.full{grid-column:auto}.insight-grid{grid-template-columns:1fr}.chart-wrap{height:245px}.intel-core{padding:20px}.core-orbit{width:90px;height:90px;right:6%;top:30%}}
-@media(max-width:420px){.cards{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.metric-value{font-size:25px}.metric-label{font-size:9px}.metric-note{font-size:10px}}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.cards,.charts{grid-template-columns:1fr}.full{grid-column:auto}.metric-value{font-size:26px}header h1{font-size:23px}}
 </style>
 </head>
 
@@ -124,31 +69,6 @@ td{color:#d5e9dc}
 <div id="loading">Checking administrator access and loading SIRI data...</div>
 
 <div id="app" hidden>
-
-<div class="intel-hero">
-  <section class="intel-core">
-    <div>
-      <div class="eyebrow">SOBO · Intelligence operations</div>
-      <h2>From institutional data to actionable insight.</h2>
-      <p>SIRI analyses the records available across student profiles, research, polls, events and student concerns to reveal patterns that can support evidence-led decisions.</p>
-    </div>
-    <div class="system-state"><span class="pulse"></span><span id="systemStatus">SYSTEM INITIALISING</span><span style="color:#547565">/</span><span>LIVE DATA SNAPSHOT</span></div>
-    <div class="core-orbit" aria-hidden="true"></div>
-  </section>
-  <aside class="panel signal-panel">
-    <div class="eyebrow">Intelligence signals</div>
-    <div class="signal-row"><span>Active student profiles</span><strong id="signalStudents">—</strong></div>
-    <div class="signal-row"><span>Recorded engagement</span><strong id="signalEngagement">—</strong></div>
-    <div class="signal-row"><span>Open issue load</span><strong id="signalIssues">—</strong></div>
-    <div class="signal-row"><span>Data coverage</span><strong id="signalCoverage">—</strong></div>
-  </aside>
-</div>
-
-<h2 class="section-title">Automated intelligence brief</h2>
-<div class="insight-grid" id="insightGrid">
-  <article class="insight"><div class="tag">Analysis engine</div><p>Insights will appear after the SIRI datasets have loaded.</p></article>
-</div>
-
 <div class="notice">
 Figures represent records currently stored in SIRI. Student totals are registered SIRI profiles, not an independently verified University of Nairobi enrolment count.
 </div>
@@ -169,7 +89,9 @@ Figures represent records currently stored in SIRI. Student totals are registere
   <div class="card"><div class="metric-label">Published publications</div><div class="metric-value" id="publicationCount">0</div><div class="metric-note">Articles available to students</div></div>
 </div>
 
+<!-- ASSOCIATION MEMBERSHIP INTELLIGENCE -->
 <h2 class="section-title">Association membership intelligence</h2>
+
 <div class="notice">
 Association membership is calculated from active student registration records.
 Students affiliated with two associations are counted once under each association.
@@ -183,11 +105,16 @@ Students whose affiliation information was not recorded are reported separately.
     <h3>Student membership by association</h3>
     <div class="chart-wrap"><canvas id="associationChart"></canvas></div>
   </div>
+
   <div class="panel full table-wrap">
     <h3>Association membership breakdown</h3>
     <table>
       <thead>
-        <tr><th>Association</th><th>Members</th><th>% of active student profiles</th></tr>
+        <tr>
+          <th>Association</th>
+          <th>Members</th>
+          <th>% of active student profiles</th>
+        </tr>
       </thead>
       <tbody id="associationTable"></tbody>
     </table>
@@ -245,10 +172,10 @@ Students whose affiliation information was not recorded are reported separately.
 
 <h2 class="section-title">Student distribution table</h2>
 <div class="panel table-wrap">
-  <table>
-    <thead><tr><th>Course</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Total</th></tr></thead>
-    <tbody id="distributionTable"></tbody>
-  </table>
+<table>
+<thead><tr><th>Course</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Total</th></tr></thead>
+<tbody id="distributionTable"></tbody>
+</table>
 </div>
 
 <div class="notice" style="margin-top:22px">
@@ -265,9 +192,6 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/fi
 const $ = id => document.getElementById(id);
 let charts = {};
 let data = {};
-Chart.defaults.color="#9bb8a7";
-Chart.defaults.borderColor="rgba(0,245,138,.12)";
-Chart.defaults.font.family="Inter, system-ui, sans-serif";
 
 const ASSOCIATIONS = [
   "FISA",
@@ -280,7 +204,6 @@ const ASSOCIATIONS = [
 ];
 
 function showError(message){
-  const status=$("systemStatus");if(status)status.textContent="DATA CONNECTION ERROR";
   $("loading").hidden=false;
   $("loading").className="notice error";
   $("loading").textContent=message;
@@ -318,10 +241,7 @@ function draw(id,type,labels,datasets,extra={}){
   const ctx=$(id);
   charts[id]=new Chart(ctx,{type,data:{labels,datasets},options:{
     responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{position:"bottom",labels:{color:"#a9c9b5",usePointStyle:true,boxWidth:8}},...extra.plugins},
-     scales:extra.scales||undefined,
-     ...extra,
-     color:"#d8f5e3"
+    plugins:{legend:{position:"bottom"}},...extra
   }});
 }
 
@@ -509,10 +429,492 @@ function renderAssociations(){
       label:"Registered members",
       data:ASSOCIATIONS.map(name=>stats.counts[name])
     }],
-    {indexAxis:"y"}
+    {
+      scales:{
+        y:{
+          beginAtZero:true,
+          ticks:{precision:0}
+        }
+      }
+    }
   );
+
+  return stats;
 }
 
+function renderDemographics(){
+  const profiles=data.students;
+  const courses=countBy(profiles,"course");
+  const years=countBy(profiles,"year");
+
+  $("bcomCount").textContent=profiles.filter(x=>x.course==="B.Com").length;
+  $("ppmCount").textContent=profiles.filter(x=>x.course==="PPM").length;
+
+  draw("courseChart","pie",Object.keys(courses),[{data:Object.values(courses)}]);
+  draw("yearChart","doughnut",["1","2","3","4"],[{data:["1","2","3","4"].map(y=>years[y]||0)}]);
+
+  const courseNames=["B.Com","PPM"],yearLabels=["1","2","3","4"];
+  const datasets=courseNames.map(course=>({
+    label:course,
+    data:yearLabels.map(year=>profiles.filter(p=>p.course===course&&String(p.year)===year).length)
+  }));
+  draw("courseYearChart","bar",yearLabels,datasets);
+
+  const tbody=$("distributionTable");
+  tbody.innerHTML="";
+  courseNames.forEach(course=>{
+    const values=yearLabels.map(year=>profiles.filter(p=>p.course===course&&String(p.year)===year).length);
+    const total=values.reduce((a,b)=>a+b,0);
+    const row=document.createElement("tr");
+    row.innerHTML=`<td>${course}</td>`+values.map(v=>`<td>${v}</td>`).join("")+`<td><strong>${total}</strong></td>`;
+    tbody.appendChild(row);
+  });
+}
+
+function renderPoll(pollId){
+  const poll=data.polls.find(p=>p.id===pollId);
+  if(!poll)return;
+  const votes=data.votes.filter(v=>v.pollId===pollId);
+  const profiles=new Map(data.students.map(s=>[s.uid,s]));
+  const options=Array.isArray(poll.options)?poll.options:[];
+  const optionCounts=Object.fromEntries(options.map(o=>[o,0]));
+
+  votes.forEach(v=>{
+    if(Object.hasOwn(optionCounts,v.selectedOption))optionCounts[v.selectedOption]++;
+  });
+
+  $("pollSummary").textContent=`${votes.length} recorded votes · ${options.length} answer options`;
+  draw("pollChart","pie",options,[{data:options.map(o=>optionCounts[o])}]);
+
+  const courses=["B.Com","PPM"];
+  draw("pollCourseChart","bar",options,courses.map(course=>({
+    label:course,
+    data:options.map(option=>votes.filter(v=>v.selectedOption===option&&profiles.get(v.uid)?.course===course).length)
+  })));
+
+  const years=["1","2","3","4"];
+  draw("pollYearChart","bar",years,options.map(option=>({
+    label:option,
+    data:years.map(year=>votes.filter(v=>v.selectedOption===option&&String(profiles.get(v.uid)?.year)===year).length)
+  })));
+}
+
+function renderResearch(){
+  const requests=data.requests,reports=data.reports;
+  const statuses=countBy(requests,"status");
+  const categories=countBy(requests,"category");
+  const reportCategories=countBy(reports,"category");
+  const reportYears=countBy(reports,"year");
+
+  draw("requestStatusChart","doughnut",Object.keys(statuses),[{data:Object.values(statuses)}]);
+  draw("requestCategoryChart","bar",Object.keys(categories),[{label:"Requests",data:Object.values(categories)}],{indexAxis:"y"});
+  draw("reportCategoryChart","pie",Object.keys(reportCategories),[{data:Object.values(reportCategories)}]);
+  draw("reportYearChart","bar",Object.keys(reportYears),[{label:"Published reports",data:Object.values(reportYears)}]);
+}
+
+function renderEvents(){
+  const events=data.evaluations;
+  const satisfaction=average(events,"satisfaction");
+  $("averageSatisfaction").textContent=satisfaction===null?"—":`${satisfaction.toFixed(2)} / 5`;
+
+  const types=countBy(events,"eventType");
+  draw("eventTypeChart","doughnut",Object.keys(types),[{data:Object.values(types)}]);
+
+  const metrics=[["Satisfaction","satisfaction"],["Organisation","organisationRating"],["Communication","communicationRating"],["Venue","venueRating"]];
+  draw("ratingChart","bar",metrics.map(x=>x[0]),[{
+    label:"Average rating",
+    data:metrics.map(x=>average(events,x[1])??0)
+  }],{scales:{y:{beginAtZero:true,max:5}}});
+}
+
+function renderIssues(){
+  const issues=data.issues;
+  const statuses=countByAny(issues,["status","issueStatus"]);
+  const categories=countByAny(issues,["category","issueType","type"]);
+  const resolvedStatuses=["resolved","closed","completed"];
+
+  const resolved=issues.filter(issue=>{
+    const status=String(issue.status||issue.issueStatus||"").toLowerCase().trim();
+    return resolvedStatuses.includes(status);
+  });
+
+  const unresolved=issues.length-resolved.length;
+  $("issueCount").textContent=issues.length;
+  $("resolvedIssueCount").textContent=resolved.length;
+  $("unresolvedIssueCount").textContent=unresolved;
+
+  draw("issueStatusChart","doughnut",Object.keys(statuses),[{label:"Issues",data:Object.values(statuses)}]);
+  draw("issueCategoryChart","bar",Object.keys(categories),[{label:"Issues",data:Object.values(categories)}],{indexAxis:"y"});
+  draw("issueResolutionChart","pie",["Resolved / Closed","Unresolved"],[{label:"Issues",data:[resolved.length,unresolved]}]);
+}
+
+function publicationYear(publication){
+  const timestamp=publication.publishedAt||publication.createdAt||publication.datePublished;
+  if(timestamp&&typeof timestamp.toDate==="function")return String(timestamp.toDate().getFullYear());
+  if(timestamp instanceof Date)return String(timestamp.getFullYear());
+  if(typeof timestamp==="string"&&timestamp.length>=4){
+    const year=timestamp.substring(0,4);
+    if(/^\d{4}$/.test(year))return year;
+  }
+  if(publication.year)return String(publication.year);
+  return "Year not specified";
+}
+
+function renderPublications(){
+  const publications=data.publications;
+  const categories=countBy(publications,"category");
+  const years={};
+  publications.forEach(publication=>{
+    const year=publicationYear(publication);
+    years[year]=(years[year]||0)+1;
+  });
+
+  $("publicationCount").textContent=publications.length;
+  draw("publicationCategoryChart","doughnut",Object.keys(categories),[{label:"Publications",data:Object.values(categories)}]);
+  draw("publicationYearChart","bar",Object.keys(years).sort(),[{label:"Published publications",data:Object.keys(years).sort().map(year=>years[year])}]);
+}
+
+
+// =====================================================
+// PDF REPORT GENERATOR
+// =====================================================
+
+
+function createPdfReport(){
+  if(!window.jspdf?.jsPDF){
+    alert("The PDF library could not load. Please refresh the page.");
+    return;
+  }
+
+  if(!data.students){
+    alert("Please wait for the data to finish loading.");
+    return;
+  }
+
+  const button=$("generatePdfBtn");
+  button.disabled=true;
+  button.textContent="Generating report...";
+
+  try{
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({
+      orientation:"portrait",
+      unit:"mm",
+      format:"a4",
+      compress:true
+    });
+
+    const W=210,H=297;
+    const M=12;
+    const CW=W-M*2;
+    const GREEN=[0,255,102];
+    const DARK=[5,10,7];
+    const BLACK=[12,18,14];
+    const WHITE=[255,255,255];
+    const MUTED=[105,120,109];
+    const PALE=[239,248,241];
+    const LINE=[215,230,218];
+
+    const generatedAt=new Date();
+    const reportDate=generatedAt.toLocaleDateString("en-GB",{
+      day:"2-digit",month:"long",year:"numeric"
+    });
+
+    const publishedPolls=data.polls.filter(p=>p.status==="published");
+    const publishedNotifications=data.notifications.filter(n=>n.status==="published");
+    const resolvedStatuses=["resolved","closed","completed"];
+
+    const resolvedIssues=data.issues.filter(i=>
+      resolvedStatuses.includes(
+        String(i.status||i.issueStatus||"").toLowerCase().trim()
+      )
+    );
+
+    const associationStats=getAssociationStats();
+
+    let page=0;
+    let y=0;
+
+    const value=id=>($(id)?.textContent||"0").trim();
+
+    function pageBase(section){
+      page++;
+
+      pdf.setFillColor(...WHITE);
+      pdf.rect(0,0,W,H,"F");
+
+      pdf.setFillColor(...DARK);
+      pdf.rect(0,0,W,19,"F");
+
+      pdf.setFillColor(...GREEN);
+      pdf.rect(0,19,W,1.5,"F");
+
+      pdf.setFont("helvetica","bold");
+      pdf.setFontSize(9);
+      pdf.setTextColor(...GREEN);
+      pdf.text("SOBO",M,11);
+
+      pdf.setFont("helvetica","normal");
+      pdf.setFontSize(8);
+      pdf.setTextColor(...WHITE);
+      pdf.text("SCHOOL OF BUSINESS ORGANIZATIONS",M+19,11);
+
+      pdf.setFont("helvetica","bold");
+      pdf.setFontSize(8);
+      pdf.setTextColor(...WHITE);
+      pdf.text("SIRI REPORT",W-M,11,{align:"right"});
+
+      pdf.setFont("helvetica","bold");
+      pdf.setFontSize(15);
+      pdf.setTextColor(...DARK);
+      pdf.text(section,M,30);
+
+      pdf.setDrawColor(...GREEN);
+      pdf.setLineWidth(.7);
+      pdf.line(M,34,W-M,34);
+
+      y=41;
+    }
+
+    function footer(){
+      pdf.setDrawColor(...LINE);
+      pdf.setLineWidth(.3);
+      pdf.line(M,284,W-M,284);
+
+      pdf.setFont("helvetica","normal");
+      pdf.setFontSize(7);
+      pdf.setTextColor(...MUTED);
+
+      pdf.text("SOBO  |  UNIVERSITY OF NAIROBI",M,290);
+      pdf.text(`SIRI REPORT  •  ${page} / 5`,W-M,290,{align:"right"});
+    }
+
+    function sectionTitle(text){
+      pdf.setFillColor(...PALE);
+      pdf.roundedRect(M,y,CW,7,1,1,"F");
+
+      pdf.setFont("helvetica","bold");
+      pdf.setFontSize(8.5);
+      pdf.setTextColor(...DARK);
+      pdf.text(String(text),M+2,y+4.8);
+
+      y+=10;
+    }
+
+    function paragraph(text,options={}){
+      if(text===undefined||text===null||String(text).trim()==="")return;
+
+      const maxWidth=options.width||CW;
+      let fontSize=options.fontSize||7.4;
+      const minFont=options.minFont||6.1;
+      const maxHeight=options.maxHeight||45;
+      const color=options.color||BLACK;
+      const indent=options.indent||0;
+
+      let lines=[];
+      let lineHeight=0;
+
+      while(fontSize>=minFont){
+        pdf.setFont("helvetica",options.bold?"bold":"normal");
+        pdf.setFontSize(fontSize);
+
+        lines=pdf.splitTextToSize(
+          String(text),
+          maxWidth-indent
+        );
+
+        lineHeight=fontSize*.42;
+
+        if(lines.length*lineHeight<=maxHeight)break;
+        fontSize-=.25;
+      }
+
+      pdf.setFont("helvetica",options.bold?"bold":"normal");
+      pdf.setFontSize(fontSize);
+      pdf.setTextColor(...color);
+
+      pdf.text(lines,M+indent,y);
+      y+=lines.length*lineHeight+(options.gap??2);
+    }
+
+    function bullet(text){
+      pdf.setFont("helvetica","normal");
+      pdf.setFontSize(7.1);
+      pdf.setTextColor(...BLACK);
+
+      const lines=pdf.splitTextToSize(String(text),CW-6);
+
+      pdf.setFillColor(...GREEN);
+      pdf.circle(M+1.5,y-1.1,.7,"F");
+
+      pdf.text(lines,M+5,y);
+      y+=lines.length*3.5+1.5;
+    }
+
+    function drawTable(headers,rows,options={}){
+      if(!rows.length){
+        paragraph("No records are currently available.",{fontSize:7});
+        return;
+      }
+
+      const widths=options.widths||
+        headers.map(()=>CW/headers.length);
+
+      const fontSize=options.fontSize||6.5;
+      const cellPad=options.padding??1.5;
+      const lineHeight=fontSize*.43;
+
+      pdf.setFont("helvetica","bold");
+      pdf.setFontSize(fontSize);
+      pdf.setFillColor(...DARK);
+      pdf.rect(M,y,CW,7,"F");
+
+      let x=M;
+
+      headers.forEach((header,index)=>{
+        pdf.setTextColor(...GREEN);
+
+        const lines=pdf.splitTextToSize(
+          String(header),
+          widths[index]-cellPad*2
+        );
+
+        pdf.text(lines,x+cellPad,y+4.5);
+        x+=widths[index];
+      });
+
+      y+=7;
+
+      rows.forEach((row,rowIndex)=>{
+        const wrapped=row.map((cell,index)=>{
+          pdf.setFont("helvetica","normal");
+          pdf.setFontSize(fontSize);
+
+          return pdf.splitTextToSize(
+            String(cell??""),
+            widths[index]-cellPad*2
+          );
+        });
+
+        const maxLines=Math.max(...wrapped.map(x=>x.length),1);
+        const rowHeight=maxLines*lineHeight+cellPad*2;
+
+        pdf.setFillColor(
+          rowIndex%2===0?250:PALE[0],
+          rowIndex%2===0?252:PALE[1],
+          rowIndex%2===0?250:PALE[2]
+        );
+
+        pdf.rect(M,y,CW,rowHeight,"F");
+
+        x=M;
+
+        wrapped.forEach((lines,index)=>{
+          pdf.setFont("helvetica","normal");
+          pdf.setFontSize(fontSize);
+          pdf.setTextColor(...BLACK);
+          pdf.text(lines,x+cellPad,y+cellPad+lineHeight*.8);
+          x+=widths[index];
+        });
+
+        pdf.setDrawColor(...LINE);
+        pdf.line(M,y+rowHeight,M+CW,y+rowHeight);
+
+        y+=rowHeight;
+      });
+
+      y+=3;
+    }
+
+    function metricCards(items,columns=4){
+      const gap=2;
+      const width=(CW-gap*(columns-1))/columns;
+      const height=16;
+
+      items.forEach((item,index)=>{
+        const col=index%columns;
+        const row=Math.floor(index/columns);
+
+        const x=M+col*(width+gap);
+        const top=y+row*(height+2);
+
+        pdf.setFillColor(...DARK);
+        pdf.roundedRect(x,top,width,height,1.5,1.5,"F");
+
+        pdf.setFont("helvetica","bold");
+        pdf.setFontSize(13);
+        pdf.setTextColor(...GREEN);
+        pdf.text(String(item.value),x+3,top+7);
+
+        pdf.setFont("helvetica","normal");
+        pdf.setFontSize(5.8);
+        pdf.setTextColor(...WHITE);
+
+        const label=pdf.splitTextToSize(
+          String(item.label),
+          width-5
+        );
+
+        pdf.text(label.slice(0,2),x+3,top+11);
+      });
+
+      y+=Math.ceil(items.length/columns)*(height+2)+3;
+    }
+
+    function addChart(id,title,options={}){
+      const chart=charts[id];
+      if(!chart)return;
+
+      try{
+        const image=chart.toBase64Image("image/png",1);
+        const width=options.width||83;
+        const height=options.height||43;
+
+        const x=options.x??M;
+        const top=options.y??y;
+
+        pdf.setFont("helvetica","bold");
+        pdf.setFontSize(7);
+        pdf.setTextColor(...DARK);
+        pdf.text(title,x,top);
+
+        pdf.addImage(
+          image,"PNG",
+          x,top+2,
+          width,height,
+          undefined,"FAST"
+        );
+
+        return top+height+4;
+      }catch(error){
+        console.warn("Could not add chart:",id,error);
+        return y;
+      }
+    }
+
+    function chartPair(first,second,title1,title2){
+      const gap=5;
+      const width=(CW-gap)/2;
+      const top=y;
+
+      addChart(first,title1,{x:M,y:top,width,height:39});
+      addChart(second,title2,{
+        x:M+width+gap,
+        y:top,
+        width,
+        height:39
+      });
+
+      y=top+47;
+    }
+
+    function notificationDate(item){
+      const v=item.publishedAt||item.createdAt||item.updatedAt;
+
+      if(v&&typeof v.toDate==="function")
+        return v.toDate().toLocaleDateString("en-GB");
+
+      if(v instanceof Date)
         return v.toLocaleDateString("en-GB");
 
       if(typeof v==="string")return v;
@@ -565,7 +967,9 @@ function renderAssociations(){
       };
     }
 
+    // =================================================
     // PAGE 1 — COVER, EXECUTIVE SUMMARY AND KEY METRICS
+    // =================================================
 
     pdf.setFillColor(...DARK);
     pdf.rect(0,0,W,H,"F");
@@ -582,7 +986,10 @@ function renderAssociations(){
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(8);
     pdf.setTextColor(...WHITE);
-    pdf.text("FACULTY OF BUSINESS AND MANAGEMENT SCIENCES",W/2,40,{align:"center"});
+    pdf.text(
+      "FACULTY OF BUSINESS AND MANAGEMENT SCIENCES",
+      W/2,40,{align:"center"}
+    );
 
     pdf.setDrawColor(...GREEN);
     pdf.line(35,50,W-35,50);
@@ -594,7 +1001,10 @@ function renderAssociations(){
 
     pdf.setFontSize(11);
     pdf.setTextColor(...WHITE);
-    pdf.text("SCHOOL OF BUSINESS ORGANIZATIONS",W/2,84,{align:"center"});
+    pdf.text(
+      "SCHOOL OF BUSINESS ORGANIZATIONS",
+      W/2,84,{align:"center"}
+    );
 
     pdf.setDrawColor(...GREEN);
     pdf.line(45,94,W-45,94);
@@ -610,7 +1020,10 @@ function renderAssociations(){
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(9);
     pdf.setTextColor(190,210,194);
-    pdf.text("SOBO Research and Intelligence Hub",W/2,149,{align:"center"});
+    pdf.text(
+      "SOBO Research and Intelligence Hub",
+      W/2,149,{align:"center"}
+    );
 
     pdf.setDrawColor(...GREEN);
     pdf.line(55,161,W-55,161);
@@ -621,8 +1034,12 @@ function renderAssociations(){
 
     pdf.setFontSize(7.5);
     pdf.setTextColor(180,195,183);
-    pdf.text("Prepared from records available in the SIRI platform",W/2,184,{align:"center"});
+    pdf.text(
+      "Prepared from records available in the SIRI platform",
+      W/2,184,{align:"center"}
+    );
 
+    // Executive overview panel
     pdf.setFillColor(...BLACK);
     pdf.roundedRect(13,199,184,69,3,3,"F");
 
@@ -642,17 +1059,30 @@ function renderAssociations(){
       `${publishedPolls.length} published polls, ${publishedNotifications.length} published `+
       `announcements and ${data.issues.length} reported issues.`;
 
-    pdf.text(pdf.splitTextToSize(summary,166),21,221);
+    pdf.text(
+      pdf.splitTextToSize(summary,166),
+      21,221
+    );
 
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(7);
     pdf.setTextColor(175,195,180);
-    pdf.text("ICT, Research and Insights Directorate",W/2,278,{align:"center"});
-    pdf.text("SOBO  •  UNIVERSITY OF NAIROBI",W/2,285,{align:"center"});
+
+    pdf.text(
+      "ICT, Research and Insights Directorate",
+      W/2,278,{align:"center"}
+    );
+
+    pdf.text(
+      "SOBO  •  UNIVERSITY OF NAIROBI",
+      W/2,285,{align:"center"}
+    );
 
     footer();
 
+    // =================================================
     // PAGE 2 — STUDENT AND ASSOCIATION INTELLIGENCE
+    // =================================================
 
     pdf.addPage();
     pageBase("STUDENT AND ASSOCIATION INTELLIGENCE");
@@ -675,20 +1105,37 @@ function renderAssociations(){
 
     sectionTitle("Student demographics");
 
-    chartPair("courseChart","yearChart","Profiles by course","Profiles by year of study");
+    chartPair(
+      "courseChart","yearChart",
+      "Profiles by course","Profiles by year of study"
+    );
 
-    addChart("courseYearChart","Course distribution across years",{width:CW,height:39});
+    addChart(
+      "courseYearChart",
+      "Course distribution across years",
+      {width:CW,height:39}
+    );
     y+=45;
 
     const studentRows=["B.Com","PPM"].map(course=>{
       const values=["1","2","3","4"].map(year=>
-        data.students.filter(p=>p.course===course&&String(p.year)===year).length
+        data.students.filter(p=>
+          p.course===course&&String(p.year)===year
+        ).length
       );
 
-      return [course,...values.map(String),String(values.reduce((a,b)=>a+b,0))];
+      return [
+        course,
+        ...values.map(String),
+        String(values.reduce((a,b)=>a+b,0))
+      ];
     });
 
-    drawTable(["Course","Year 1","Year 2","Year 3","Year 4","Total"],studentRows,{fontSize:6.3});
+    drawTable(
+      ["Course","Year 1","Year 2","Year 3","Year 4","Total"],
+      studentRows,
+      {fontSize:6.3}
+    );
 
     sectionTitle("Association membership");
 
@@ -723,7 +1170,9 @@ function renderAssociations(){
 
     footer();
 
+    // =================================================
     // PAGE 3 — POLLS AND RESEARCH
+    // =================================================
 
     pdf.addPage();
     pageBase("STUDENT ENGAGEMENT AND RESEARCH");
@@ -745,7 +1194,10 @@ function renderAssociations(){
 
         const result=pollResults(poll);
 
-        paragraph(`Total recorded responses: ${result.total}`,{fontSize:6.5,gap:1});
+        paragraph(
+          `Total recorded responses: ${result.total}`,
+          {fontSize:6.5,gap:1}
+        );
 
         drawTable(
           ["Answer option","Responses","Percentage"],
@@ -753,7 +1205,9 @@ function renderAssociations(){
           {fontSize:6.1,padding:1}
         );
 
-        const top=result.rows.slice().sort((a,b)=>Number(b[1])-Number(a[1]))[0];
+        const top=result.rows.slice().sort(
+          (a,b)=>Number(b[1])-Number(a[1])
+        )[0];
 
         if(top&&result.total){
           paragraph(
@@ -769,9 +1223,16 @@ function renderAssociations(){
     if(selectedPoll){
       sectionTitle("Selected poll visual analysis");
 
-      chartPair("pollChart","pollCourseChart","Vote distribution","Votes by course");
+      chartPair(
+        "pollChart","pollCourseChart",
+        "Vote distribution","Votes by course"
+      );
 
-      addChart("pollYearChart","Votes by year of study",{width:CW,height:34});
+      addChart(
+        "pollYearChart",
+        "Votes by year of study",
+        {width:CW,height:34}
+      );
       y+=39;
     }
 
@@ -783,12 +1244,21 @@ function renderAssociations(){
       {fontSize:6.8,gap:2}
     );
 
-    chartPair("requestStatusChart","requestCategoryChart","Requests by status","Requests by category");
-    chartPair("reportCategoryChart","reportYearChart","Published reports by category","Reports by year");
+    chartPair(
+      "requestStatusChart","requestCategoryChart",
+      "Requests by status","Requests by category"
+    );
+
+    chartPair(
+      "reportCategoryChart","reportYearChart",
+      "Published reports by category","Reports by year"
+    );
 
     footer();
 
+    // =================================================
     // PAGE 4 — NOTIFICATIONS, EVENTS AND ISSUES
+    // =================================================
 
     pdf.addPage();
     pageBase("COMMUNICATIONS, EVENTS AND STUDENT WELFARE");
@@ -818,7 +1288,11 @@ function renderAssociations(){
       pdf.setFont("helvetica","bold");
       pdf.setFontSize(7);
       pdf.setTextColor(...DARK);
-      pdf.text(`${index+1}. ${String(item.title||"Untitled announcement")}`,M+2,y+4.2);
+
+      pdf.text(
+        `${index+1}. ${String(item.title||"Untitled announcement")}`,
+        M+2,y+4.2
+      );
 
       y+=8;
 
@@ -843,7 +1317,10 @@ function renderAssociations(){
       {fontSize:6.5,gap:2}
     );
 
-    chartPair("eventTypeChart","ratingChart","Evaluations by event type","Average feedback ratings");
+    chartPair(
+      "eventTypeChart","ratingChart",
+      "Evaluations by event type","Average feedback ratings"
+    );
 
     sectionTitle("Issue tracking");
 
@@ -853,7 +1330,10 @@ function renderAssociations(){
       {fontSize:6.5,gap:2}
     );
 
-    chartPair("issueStatusChart","issueCategoryChart","Issues by status","Issues by category");
+    chartPair(
+      "issueStatusChart","issueCategoryChart",
+      "Issues by status","Issues by category"
+    );
 
     if(data.issues.length){
       drawTable(
@@ -865,7 +1345,11 @@ function renderAssociations(){
           String(issueDescription(issue)),
           issueDate(issue)
         ]),
-        {widths:[27,25,20,88,26],fontSize:5.5,padding:.9}
+        {
+          widths:[27,25,20,88,26],
+          fontSize:5.5,
+          padding:.9
+        }
       );
     }else{
       paragraph("No reported issues are currently recorded.");
@@ -873,7 +1357,9 @@ function renderAssociations(){
 
     footer();
 
+    // =================================================
     // PAGE 5 — RECOMMENDATIONS AND CONCLUSION
+    // =================================================
 
     pdf.addPage();
     pageBase("FINDINGS, RECOMMENDATIONS AND CONCLUSION");
@@ -907,13 +1393,20 @@ function renderAssociations(){
     sectionTitle("Strategic recommendations");
 
     const recommendations=[
-      ["Student data management","Encourage accurate and up-to-date student profiles. Monitor missing course, year-of-study and association information."],
-      ["Association engagement","Use membership figures to understand affiliation patterns and work with associations to improve registration accuracy and periodic updates."],
-      ["Research coordination","Review outstanding research requests, communicate progress and maintain an updated archive of published reports."],
-      ["Student engagement","Use poll results as one input when planning student activities. Continue collecting and reviewing event evaluations."],
-      ["Student welfare and issue resolution","Review unresolved issues, assign follow-up responsibilities and monitor recurring issue categories and statuses."],
-      ["Institutional communication","Use SIRI notifications to communicate SOBO activities, opportunities, decisions and important updates in a timely manner."],
-      ["Institutional reporting","Generate periodic SIRI reports to monitor student engagement, research activity and issue resolution over time."]
+      ["Student data management",
+       "Encourage accurate and up-to-date student profiles. Monitor missing course, year-of-study and association information."],
+      ["Association engagement",
+       "Use membership figures to understand affiliation patterns and work with associations to improve registration accuracy and periodic updates."],
+      ["Research coordination",
+       "Review outstanding research requests, communicate progress and maintain an updated archive of published reports."],
+      ["Student engagement",
+       "Use poll results as one input when planning student activities. Continue collecting and reviewing event evaluations."],
+      ["Student welfare and issue resolution",
+       "Review unresolved issues, assign follow-up responsibilities and monitor recurring issue categories and statuses."],
+      ["Institutional communication",
+       "Use SIRI notifications to communicate SOBO activities, opportunities, decisions and important updates in a timely manner."],
+      ["Institutional reporting",
+       "Generate periodic SIRI reports to monitor student engagement, research activity and issue resolution over time."]
     ];
 
     recommendations.forEach(([title,description])=>{
@@ -923,7 +1416,12 @@ function renderAssociations(){
       pdf.text(title,M,y);
       y+=3.5;
 
-      paragraph(description,{fontSize:6.2,minFont:5.8,maxHeight:12,gap:2});
+      paragraph(description,{
+        fontSize:6.2,
+        minFont:5.8,
+        maxHeight:12,
+        gap:2
+      });
     });
 
     sectionTitle("Conclusion and data limitations");
@@ -963,6 +1461,7 @@ function renderAssociations(){
 
     footer();
 
+    // Enforce five pages in the exported report.
     if(pdf.internal.getNumberOfPages()!==5){
       throw new Error(
         "The report layout produced "+pdf.internal.getNumberOfPages()+
@@ -988,7 +1487,6 @@ function renderAssociations(){
 // LOAD ALL SIRI DATA
 
 async function loadData(){
-  $("systemStatus").textContent="SYNCING DATA";
   $("refreshBtn").disabled=true;
   $("refreshBtn").textContent="Loading...";
 
@@ -1033,7 +1531,6 @@ async function loadData(){
     renderEvents();
     renderIssues();
     renderPublications();
-    renderIntelligenceBrief();
 
     const select=$("pollSelect");
     const previous=select.value;
@@ -1052,7 +1549,6 @@ async function loadData(){
         option.textContent=p.question||"Untitled poll";
         select.appendChild(option);
       });
-
       select.value=published.some(p=>p.id===previous)?previous:published[0].id;
       renderPoll(select.value);
     }
@@ -1089,14 +1585,11 @@ onAuthStateChanged(auth,async user=>{
 
   try{
     const roleSnap=await getDoc(doc(db,"roles",user.uid));
-
     if(!roleSnap.exists()||roleSnap.data().role!=="super_admin"){
       showError("Access denied. This page is restricted to authorised SIRI administrators.");
       return;
     }
-
     await loadData();
-
   }catch(error){
     console.error("Administrator verification error:",error);
     showError("Administrator verification failed. Check your roles document and Firestore rules. Details: "+(error.code||error.message));
