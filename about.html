@@ -125,7 +125,7 @@
       font-size: 14px;
     }
 
-    /* Expandable information sections */
+    /* Information accordions */
 
     .info-accordion {
       background: var(--panel);
@@ -287,7 +287,7 @@
       margin-top: 20px;
     }
 
-    /* Enlarged photo */
+    /* Enlarged photo modal */
 
     .modal {
       display: none;
@@ -496,13 +496,13 @@
 
     </section>
 
-    <!-- DIRECTORS -->
+    <!-- BOARD OF DIRECTORS -->
 
     <section class="leadership-section">
 
       <div class="section-heading">
         <div class="eyebrow">Directorates</div>
-        <h2>Our Directors</h2>
+        <h2>Board of Directors</h2>
         <p>Meet the five directors driving the work of SOBO.</p>
       </div>
 
@@ -544,73 +544,159 @@
   <script>
 
     /*
-      EDIT LEADERSHIP DETAILS BELOW.
+      SOBO LEADERSHIP PROFILES
 
-      Replace names and positions with official details.
+      Names are intentionally blank until official names are provided.
 
-      Example photo path:
-      photo: "images/chairperson.jpg"
-
-      Leave photo as "" until you upload the image.
+      Upload photos into the images folder using the exact filenames
+      specified below.
     */
 
     const executives = [
-      { name: "Executive 1", position: "Position 1", photo: "" },
-      { name: "Executive 2", position: "Position 2", photo: "" },
-      { name: "Executive 3", position: "Position 3", photo: "" },
-      { name: "Executive 4", position: "Position 4", photo: "" },
-      { name: "Executive 5", position: "Position 5", photo: "" },
-      { name: "Executive 6", position: "Position 6", photo: "" },
-      { name: "Executive 7", position: "Position 7", photo: "" }
+
+      {
+        name: "",
+        position: "Chairperson",
+        photo: "images/chairperson.jpg"
+      },
+
+      {
+        name: "",
+        position: "Vice Chairperson",
+        photo: "images/vice-chairperson.jpg"
+      },
+
+      {
+        name: "",
+        position: "Secretary General",
+        photo: "images/secretary-general.jpg"
+      },
+
+      {
+        name: "",
+        position: "Treasurer",
+        photo: "images/treasurer.jpg"
+      },
+
+      {
+        name: "",
+        position: "Organizing Secretary",
+        photo: "images/organizing-secretary.jpg"
+      },
+
+      {
+        name: "",
+        position: "Academic and Gender Representative",
+        photo: "images/academic-gender-representation.jpg"
+      },
+
+      {
+        name: "",
+        position: "Sports Representative",
+        photo: "images/sports-representative.jpg"
+      }
+
     ];
 
     const directors = [
-      { name: "Director 1", position: "Directorate 1", photo: "" },
-      { name: "Director 2", position: "Directorate 2", photo: "" },
-      { name: "Director 3", position: "Directorate 3", photo: "" },
-      { name: "Director 4", position: "Directorate 4", photo: "" },
-      { name: "Director 5", position: "Directorate 5", photo: "" }
+
+      {
+        name: "",
+        position: "Director, External Affairs",
+        photo: "images/external-affairs.jpg"
+      },
+
+      {
+        name: "",
+        position: "Director, Business Relations and Innovations",
+        photo: "images/business-relations-innovations.jpg"
+      },
+
+      {
+        name: "",
+        position: "Director, Publicity",
+        photo: "images/publicity.jpg"
+      },
+
+      {
+        name: "",
+        position: "Director, ICT, Research and Insights",
+        photo: "images/ict-research-director.jpg.JPG"
+      },
+
+      {
+        name: "",
+        position: "Director, Internal Affairs",
+        photo: "images/internal-affairs.jpg"
+      }
+
     ];
 
     const executiveGrid = document.getElementById("executiveGrid");
     const directorGrid = document.getElementById("directorGrid");
 
+    const modal = document.getElementById("photoModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalName = document.getElementById("modalName");
+    const modalPosition = document.getElementById("modalPosition");
+
     function createProfile(person) {
+
       const card = document.createElement("div");
       card.className = "profile-card";
 
       const photoButton = document.createElement("button");
       photoButton.className = "photo-button";
       photoButton.type = "button";
+
       photoButton.setAttribute(
         "aria-label",
-        "View " + person.name + "'s photo"
+        "View " + person.position + " profile"
       );
 
+      const placeholder = document.createElement("div");
+      placeholder.className = "photo-placeholder";
+      placeholder.textContent = "+";
+
+      photoButton.appendChild(placeholder);
+
       if (person.photo) {
+
         const image = document.createElement("img");
+
         image.src = person.photo;
-        image.alt = person.name;
+        image.alt = person.position + " photo";
 
         image.onerror = function() {
-          photoButton.innerHTML =
-            '<div class="photo-placeholder">+</div>';
+          image.remove();
+          photoButton.appendChild(placeholder);
+        };
+
+        image.onload = function() {
+          if (placeholder.parentNode === photoButton) {
+            placeholder.remove();
+          }
         };
 
         photoButton.appendChild(image);
-      } else {
-        const placeholder = document.createElement("div");
-        placeholder.className = "photo-placeholder";
-        placeholder.textContent = "+";
-        photoButton.appendChild(placeholder);
+
       }
 
       photoButton.addEventListener("click", function() {
         openProfile(person);
       });
 
-      const name = document.createElement("h3");
-      name.textContent = person.name;
+      card.appendChild(photoButton);
+
+      // Only display a name when one has been provided.
+      if (person.name && person.name.trim() !== "") {
+
+        const name = document.createElement("h3");
+        name.textContent = person.name;
+
+        card.appendChild(name);
+
+      }
 
       const position = document.createElement("p");
       position.textContent = person.position;
@@ -618,68 +704,99 @@
       const instruction = document.createElement("small");
       instruction.textContent = "View profile";
 
-      card.append(photoButton, name, position, instruction);
+      card.append(position, instruction);
 
       return card;
+
     }
+
+    // Display Executive Council profiles.
 
     executives.forEach(function(person) {
       executiveGrid.appendChild(createProfile(person));
     });
 
+    // Display Director profiles.
+
     directors.forEach(function(person) {
       directorGrid.appendChild(createProfile(person));
     });
 
-    const modal = document.getElementById("photoModal");
-    const modalImage = document.getElementById("modalImage");
-    const modalName = document.getElementById("modalName");
-    const modalPosition = document.getElementById("modalPosition");
+    // Open enlarged profile.
 
     function openProfile(person) {
-      modalName.textContent = person.name;
+
+      modalName.textContent = person.name || "";
+      modalName.style.display = person.name ? "block" : "none";
+
       modalPosition.textContent = person.position;
 
       if (person.photo) {
+
         modalImage.src = person.photo;
+        modalImage.alt = person.position + " photo";
         modalImage.style.display = "inline-block";
+
+        modalImage.onerror = function() {
+          modalImage.style.display = "none";
+        };
+
       } else {
+
         modalImage.style.display = "none";
+
       }
 
       modal.classList.add("active");
+
     }
+
+    // Close enlarged profile.
 
     function closeProfile() {
       modal.classList.remove("active");
+      modalImage.src = "";
     }
 
     document.getElementById("closeModal")
       .addEventListener("click", closeProfile);
 
     modal.addEventListener("click", function(event) {
+
       if (event.target === modal) {
         closeProfile();
       }
+
     });
 
     document.addEventListener("keydown", function(event) {
+
       if (event.key === "Escape") {
         closeProfile();
       }
+
     });
 
     // Only one information section stays open at a time.
+
     document.querySelectorAll(".info-accordion").forEach(function(item) {
+
       item.addEventListener("toggle", function() {
+
         if (item.open) {
+
           document.querySelectorAll(".info-accordion").forEach(function(other) {
+
             if (other !== item) {
               other.open = false;
             }
+
           });
+
         }
+
       });
+
     });
 
   </script>
