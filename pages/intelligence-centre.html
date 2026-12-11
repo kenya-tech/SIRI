@@ -741,13 +741,14 @@ function average(items,key){
 }
 
 
-function draw(id,type,labels,datasets,extra={}){
-  if(charts[id]) charts[id].destroy();
 
-  const ctx=$(id);
-  if(!ctx) return;
+function draw(id, type, labels, datasets, extra = {}) {
+  if (charts[id]) charts[id].destroy();
 
-  const neonPalette=[
+  const ctx = $(id);
+  if (!ctx) return;
+
+  const neonPalette = [
     "#00f5a0",
     "#00d9ff",
     "#a78bfa",
@@ -757,80 +758,179 @@ function draw(id,type,labels,datasets,extra={}){
     "#b8ff65"
   ];
 
-  const glowingDatasets=datasets.map((dataset,index)=>{
-    const color=dataset.borderColor || dataset.backgroundColor ||
-      neonPalette[index%neonPalette.length];
+  // Safely add transparency to hexadecimal colours.
+  function addAlpha(color, alpha = "55") {
+    if (typeof color !== "string") return color;
+
+    if (/^#[0-9a-fA-F]{6}$/.test(color)) {
+      return color + alpha;
+    }
+
+    if (/^#[0-9a-fA-F]{3}$/.test(color)) {
+      const expanded = color
+        .slice(1)
+        .split("")
+        .map(char => char + char)
+        .join("");
+
+      return "#" + expanded + alpha;
+    }
+
+    return color;
+  }
+
+  const isCircular = type === "doughnut" || type === "pie";
+
+  const glowingDatasets = datasets.map((dataset, index) => {
+    const baseColor =
+      dataset.borderColor ||
+      neonPalette[index % neonPalette.length];
+
+    let backgroundColor = dataset.backgroundColor;
+
+    if (isCircular) {
+      backgroundColor = Array.isArray(backgroundColor)
+        ? backgroundColor
+        : labels.map((_, i) => neonPalette[i % neonPalette.length]);
+    } else if (type === "bar") {
+      backgroundColor = backgroundColor ||
+        addAlpha(baseColor, "66");
+    } else if (type === "line") {
+      backgroundColor = backgroundColor ||
+        addAlpha(baseColor, "22");
+    }
 
     return {
       ...dataset,
-      borderColor:color,
-      backgroundColor:
-        type==="line"
-          ? color
-          : type==="bar"
-            ? color+"55"
-            : dataset.backgroundColor || neonPalette,
-      borderWidth:type==="line"?3:2,
-      borderRadius:type==="bar"?7:undefined,
-      tension:type==="line"?0.42:dataset.tension,
-      pointRadius:type==="line"?4:dataset.pointRadius,
-      pointHoverRadius:type==="line"?8:dataset.pointHoverRadius,
-      pointBackgroundColor:color,
-      pointBorderColor:"#eafff5",
-      pointBorderWidth:1.5,
-      hoverBorderWidth:4
+
+      borderColor: dataset.borderColor || baseColor,
+      backgroundColor,
+
+      borderWidth: dataset.borderWidth ??
+        (isCircular ? 2 : 2.5),
+
+      borderRadius: type === "bar" ? 7 : undefined,
+
+      tension: type === "line"
+        ? 0.4
+        : dataset.tension,
+
+      pointRadius: type === "line"
+        ? 4
+        : dataset.pointRadius,
+
+      pointHoverRadius: type === "line"
+        ? 8
+        : dataset.pointHoverRadius,
+
+      pointBackgroundColor: dataset.pointBackgroundColor ||
+        baseColor,
+
+      pointBorderColor: "#eafff5",
+      pointBorderWidth: 1.5,
+
+      hoverBorderWidth: 4,
+
+      hoverOffset: isCircular ? 12 : undefined
     };
   });
 
-  charts[id]=new Chart(ctx,{
-    type,
-    data:{
-      labels,
-      datasets:glowingDatasets
+  // Adds a soft neon glow while Chart.js draws each dataset.
+  const siriGlowPlugin = {
+    id: "siriGlow",
+
+    beforeDatasetDraw(chart) {
+      chart.ctx.save();
+      chart.ctx.shadowColor = "rgba(0, 245, 160, 0.65)";
+      chart.ctx.shadowBlur = 12;
+      chart.ctx.shadowOffsetX = 0;
+      chart.ctx.shadowOffsetY = 0;
     },
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      animation:{
-        duration:1600,
-        easing:"easeOutQuart",
-        delay:context=>context.dataIndex*35
-      },
-      interaction:{
-        intersect:false,
-        mode:"index"
-      },
-      plugins:{
-        legend:{
-          position:"bottom",
-          labels:{
-            color:"#b9dfc9",
-            padding:18,
-            usePointStyle:true,
-            pointStyle:"circle"
+
+    afterDatasetDraw(chart) {
+      chart.ctx.restore();
+    }
+  };
+
+  const defaultScales = isCircular
+    ? {}
+    : {
+        x: {
+          ticks: {
+            color: "#9ab9a7"
+          },
+          grid: {
+            color: "rgba(0,245,160,.07)"
           }
         },
-        tooltip:{
-          backgroundColor:"#06170f",
-          titleColor:"#00f5a0",
-          bodyColor:"#eafff2",
-          borderColor:"rgba(0,245,160,.6)",
-          borderWidth:1,
-          padding:13,
-          displayColors:true
+
+        y: {
+          beginAtZero: true,
+          ticks: {
+            color: "#9ab9a7"
+          },
+          grid: {
+            color: "rgba(0,245,160,.09)"
+          }
         }
+      };
+
+  const defaultPlugins = {
+    legend: {
+      position: "bottom",
+      labels: {
+        color: "#b9dfc9",
+        padding: 18,
+        usePointStyle: true,
+        pointStyle: "circle"
+      }
+    },
+
+    tooltip: {
+      backgroundColor: "#06170f",
+      titleColor: "#00f5a0",
+      bodyColor: "#eafff2",
+      borderColor: "rgba(0,245,160,.6)",
+      borderWidth: 1,
+      padding: 13,
+      displayColors: true
+    }
+  };
+
+  charts[id] = new Chart(ctx, {
+    type,
+
+    data: {
+      labels,
+      datasets: glowingDatasets
+    },
+
+    plugins: [siriGlowPlugin],
+
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+
+      animation: {
+        duration: 1500,
+        easing: "easeOutQuart"
       },
-      scales:type==="doughnut"||type==="pie"?{}:{
-        x:{
-          ticks:{color:"#9ab9a7"},
-          grid:{color:"rgba(0,245,160,.07)"}
-        },
-        y:{
-          beginAtZero:true,
-          ticks:{color:"#9ab9a7"},
-          grid:{color:"rgba(0,245,160,.09)"}
-        }
+
+      interaction: {
+        intersect: false,
+        mode: "index"
       },
+
+      plugins: {
+        ...defaultPlugins,
+        ...(extra.plugins || {})
+      },
+
+      scales: {
+        ...defaultScales,
+        ...(extra.scales || {})
+      },
+
       ...extra
     }
   });
