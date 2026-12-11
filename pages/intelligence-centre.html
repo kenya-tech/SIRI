@@ -45,6 +45,412 @@ th{background:#f7f8fc;color:#46536b}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:580px){.cards,.charts{grid-template-columns:1fr}.full{grid-column:auto}.metric-value{font-size:26px}header h1{font-size:23px}}
 </style>
+  
+<!-- SIRI FUTURISTIC INTELLIGENCE CENTRE THEME -->
+<style>
+:root {
+  --bg:#030907;
+  --white:#0a1510;
+  --muted:#91a99b;
+  --border:rgba(78,224,151,.16);
+  --navy:#dfffee;
+  --blue:#00e58b;
+  --purple:#35d8ce;
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  background:#030907;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:#eafff2;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(0,229,139,.12),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(53,216,206,.08),transparent 30%),
+    linear-gradient(135deg,#020705,#06110b 52%,#030907);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.22;
+  background-image:
+    linear-gradient(rgba(83,221,151,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(83,221,151,.055) 1px,transparent 1px);
+  background-size:42px 42px;
+}
+
+body:after {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.12;
+  background:repeating-linear-gradient(
+    0deg,transparent 0 3px,rgba(255,255,255,.035) 4px
+  );
+}
+
+header {
+  position:relative;
+  overflow:hidden;
+  padding:35px 5%;
+  color:#effff6;
+  border-bottom:1px solid rgba(0,229,139,.28);
+  background:linear-gradient(115deg,#05180e,#051c16 55%,#041413);
+  box-shadow:0 18px 55px rgba(0,0,0,.32);
+}
+
+header:before {
+  content:"";
+  position:absolute;
+  width:430px;
+  height:430px;
+  right:7%;
+  top:-310px;
+  border:1px solid rgba(0,229,139,.34);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 28px rgba(0,229,139,.035),
+    0 0 0 58px rgba(0,229,139,.025),
+    0 0 85px rgba(0,229,139,.12);
+}
+
+header:after {
+  content:"SIRI / SOBO RESEARCH NETWORK";
+  display:block;
+  margin-top:19px;
+  color:#64f5b4;
+  font:600 10px monospace;
+  letter-spacing:.23em;
+}
+
+header h1 {
+  margin:0 0 9px;
+  font-size:clamp(27px,4vw,42px);
+  font-weight:750;
+  letter-spacing:-.045em;
+  color:#f3fff8;
+}
+
+header h1:before {
+  content:"◈";
+  color:#00e58b;
+  margin-right:12px;
+  text-shadow:0 0 18px rgba(0,229,139,.75);
+}
+
+header p {
+  margin:0;
+  color:#9bb9a8;
+  font-size:13px;
+  letter-spacing:.08em;
+}
+
+main {
+  position:relative;
+  z-index:1;
+  max-width:1500px;
+  margin:auto;
+  padding:27px 3% 70px;
+}
+
+.topbar {
+  position:sticky;
+  top:10px;
+  z-index:5;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+  padding:13px 15px;
+  border:1px solid rgba(76,224,151,.19);
+  border-radius:15px;
+  background:rgba(5,17,11,.84);
+  backdrop-filter:blur(18px);
+  box-shadow:0 12px 35px rgba(0,0,0,.24);
+}
+
+.topbar strong {
+  color:#e9fff2;
+  font-size:13px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+#lastUpdated {
+  margin-top:5px;
+  color:#7f9d8b;
+  font:11px monospace;
+}
+
+button,select {
+  padding:10px 14px;
+  border:1px solid rgba(91,224,155,.24);
+  border-radius:9px;
+  background:#0b1b12;
+  color:#dfffee;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover {
+  transform:translateY(-2px);
+  border-color:#00e58b;
+  box-shadow:0 0 18px rgba(0,229,139,.15);
+}
+
+button.primary {
+  background:linear-gradient(110deg,#00a96b,#00d88a);
+  color:#02150b;
+  border:1px solid #42ffae;
+  font-weight:800;
+}
+
+button:disabled {
+  opacity:.45;
+  cursor:wait;
+}
+
+.section-title {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:37px 0 15px;
+  padding-bottom:11px;
+  color:#e7fff0;
+  font-size:15px;
+  font-weight:750;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+.section-title:before {
+  content:"";
+  width:4px;
+  height:21px;
+  border-radius:8px;
+  background:#00e58b;
+  box-shadow:0 0 14px #00e58b;
+}
+
+.section-title:after {
+  content:"";
+  height:1px;
+  flex:1;
+  background:linear-gradient(90deg,rgba(0,229,139,.38),transparent);
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+
+.card,.panel {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(12,31,20,.96),rgba(6,17,12,.97));
+  border:1px solid rgba(82,218,146,.16);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 9px 26px rgba(0,0,0,.19);
+  transition:.22s;
+}
+
+.card:before,.panel:before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:17px;
+  right:17px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,229,139,.52),transparent);
+}
+
+.card:hover,.panel:hover {
+  transform:translateY(-3px);
+  border-color:rgba(0,229,139,.42);
+  box-shadow:0 0 28px rgba(0,229,139,.10),0 14px 30px rgba(0,0,0,.24);
+}
+
+.metric-label {
+  color:#91b4a0;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.metric-value {
+  font-size:clamp(25px,2.5vw,34px);
+  font-weight:780;
+  margin:13px 0 5px;
+  color:#75ffc0;
+  text-shadow:0 0 20px rgba(0,229,139,.17);
+  font-variant-numeric:tabular-nums;
+}
+
+.metric-note {
+  font-size:10px;
+  color:#789383;
+  line-height:1.5;
+}
+
+.charts {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.panel h3 {
+  font-size:11px;
+  margin:0 0 17px;
+  color:#c9f6dc;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+.chart-wrap {
+  height:270px;
+  position:relative;
+}
+
+.full { grid-column:1/-1; }
+
+.table-wrap { overflow-x:auto; }
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:12px;
+  color:#cce6d5;
+}
+
+th,td {
+  text-align:left;
+  padding:12px;
+  border-bottom:1px solid rgba(105,197,144,.12);
+}
+
+th {
+  background:rgba(0,229,139,.055);
+  color:#83eeb5;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+tbody tr:hover {
+  background:rgba(0,229,139,.045);
+}
+
+.status {
+  padding:5px 9px;
+  border-radius:20px;
+  background:rgba(0,229,139,.10);
+  border:1px solid rgba(0,229,139,.18);
+  color:#8dffc0;
+  font-size:10px;
+}
+
+.notice {
+  padding:13px 15px;
+  background:rgba(0,229,139,.055);
+  border:1px solid rgba(0,229,139,.16);
+  border-left:3px solid #00d982;
+  border-radius:9px;
+  color:#a8cbb6;
+  font-size:12px;
+  line-height:1.65;
+  margin:13px 0;
+}
+
+.error {
+  background:rgba(255,70,70,.08);
+  border-color:rgba(255,90,90,.25);
+  border-left-color:#ff6969;
+  color:#ffbaba;
+}
+
+.muted,.empty {
+  color:#8ba493;
+  font-size:12px;
+}
+
+.empty {
+  text-align:center;
+  padding:25px;
+}
+
+#loading {
+  padding:28px;
+  text-align:center;
+  color:#a8cbb6;
+  font-size:13px;
+}
+
+#pollSelect {
+  margin-top:8px;
+  min-height:42px;
+}
+
+#app {
+  animation:consoleIn .65s ease both;
+}
+
+@keyframes consoleIn {
+  from {opacity:0;transform:translateY(9px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:1050px) {
+  .cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:760px) {
+  .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topbar {position:relative;top:auto}
+}
+
+@media(max-width:580px) {
+  .cards,.charts {grid-template-columns:1fr}
+  .full {grid-column:auto}
+  .metric-value {font-size:28px}
+  header {padding:27px 20px 30px}
+  main {padding:18px 13px 48px}
+  .topbar>div:last-child {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    width:100%;
+    gap:8px;
+  }
+  .topbar button {width:100%;padding:11px 7px;font-size:11px}
+  .chart-wrap {height:245px}
+  .section-title {font-size:12px;margin-top:30px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
 </head>
 
 <body>
