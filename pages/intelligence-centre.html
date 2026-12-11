@@ -548,6 +548,425 @@ tbody tr:hover {
     animation:none!important;
   }
 }
+  
+/* =========================================
+   SIRI ADVANCED INTELLIGENCE HUD
+========================================= */
+
+.siri-hud {
+  position:relative;
+  overflow:hidden;
+  margin:25px 0 38px;
+  padding:24px;
+  border:1px solid rgba(0,245,160,.35);
+  border-radius:19px;
+  background:
+    radial-gradient(ellipse at 20% 50%,rgba(0,245,160,.10),transparent 45%),
+    linear-gradient(135deg,#06170e,#020b08 60%,#071b13);
+  box-shadow:
+    0 0 35px rgba(0,245,160,.08),
+    inset 0 0 45px rgba(0,245,160,.035);
+}
+
+.siri-hud:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.2;
+  background-image:
+    linear-gradient(rgba(0,245,160,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,160,.09) 1px,transparent 1px);
+  background-size:25px 25px;
+}
+
+.hud-top,.hud-main,.hud-footer {
+  position:relative;
+  z-index:1;
+}
+
+.hud-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(0,245,160,.18);
+}
+
+.hud-eyebrow {
+  color:#00f5a0;
+  font:11px monospace;
+  letter-spacing:.2em;
+  margin-bottom:8px;
+}
+
+.hud-top h2 {
+  margin:0;
+  color:#edfff5;
+  font-size:clamp(19px,3vw,27px);
+  letter-spacing:.13em;
+}
+
+.hud-top p {
+  color:#83a995;
+  font-size:11px;
+  margin:7px 0 0;
+}
+
+.hud-live {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#8dffc0;
+  font:11px monospace;
+  letter-spacing:.1em;
+  padding:10px 13px;
+  border:1px solid rgba(0,245,160,.3);
+  border-radius:7px;
+  background:rgba(0,245,160,.06);
+}
+
+.live-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#00f5a0;
+  box-shadow:0 0 12px #00f5a0;
+  animation:hudLivePulse 1.3s infinite;
+}
+
+@keyframes hudLivePulse {
+  0%,100% {opacity:1;box-shadow:0 0 12px #00f5a0}
+  50% {opacity:.35;box-shadow:0 0 3px #00f5a0}
+}
+
+.hud-main {
+  display:grid;
+  grid-template-columns:minmax(250px,.9fr) minmax(0,1.4fr);
+  gap:30px;
+  align-items:center;
+  padding:27px 0;
+}
+
+/* RADAR */
+
+.radar-container {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+}
+
+.radar {
+  position:relative;
+  width:min(100%,330px);
+  aspect-ratio:1;
+  border:1px solid rgba(0,245,160,.38);
+  border-radius:50%;
+  overflow:hidden;
+  background:
+    radial-gradient(circle,rgba(0,245,160,.13) 0%,rgba(0,245,160,.035) 45%,transparent 72%),
+    #03100a;
+  box-shadow:
+    0 0 25px rgba(0,245,160,.12),
+    inset 0 0 35px rgba(0,245,160,.09);
+}
+
+/* Rotating radar beam */
+
+.radar-sweep {
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 285deg,
+    rgba(0,245,160,.015) 310deg,
+    rgba(0,245,160,.09) 335deg,
+    rgba(0,245,160,.32) 358deg,
+    transparent 360deg
+  );
+  animation:radarRotation 5s linear infinite;
+}
+
+@keyframes radarRotation {
+  to {transform:rotate(360deg)}
+}
+
+/* Concentric rings */
+
+.radar-ring {
+  position:absolute;
+  border:1px solid rgba(0,245,160,.23);
+  border-radius:50%;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+.ring-one {width:28%;height:28%}
+.ring-two {width:55%;height:55%}
+.ring-three {width:82%;height:82%}
+
+/* Radar crosshair */
+
+.radar-cross {
+  position:absolute;
+  background:rgba(0,245,160,.18);
+}
+
+.radar-cross.horizontal {
+  width:100%;
+  height:1px;
+  top:50%;
+}
+
+.radar-cross.vertical {
+  height:100%;
+  width:1px;
+  left:50%;
+}
+
+/* Centre */
+
+.radar-center {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:48px;
+  height:48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  border:1px solid #00f5a0;
+  border-radius:50%;
+  background:#052014;
+  box-shadow:0 0 20px rgba(0,245,160,.5);
+  z-index:2;
+}
+
+.radar-center span {
+  color:#eafff2;
+  font:bold 12px monospace;
+}
+
+.radar-center small {
+  color:#00f5a0;
+  font:8px monospace;
+  letter-spacing:.12em;
+}
+
+/* Detection points */
+
+.radar-blip {
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#a5ffcf;
+  box-shadow:
+    0 0 7px #00f5a0,
+    0 0 17px #00f5a0;
+  animation:radarBlip 1.8s ease-in-out infinite;
+  z-index:3;
+}
+
+.blip-one {top:28%;left:64%}
+.blip-two {top:63%;left:25%;animation-delay:.5s}
+.blip-three {top:75%;left:68%;animation-delay:1s}
+.blip-four {top:37%;left:20%;animation-delay:.8s}
+.blip-five {top:19%;left:48%;animation-delay:1.3s}
+
+@keyframes radarBlip {
+  0%,100% {opacity:.3;transform:scale(.7)}
+  50% {opacity:1;transform:scale(1.5)}
+}
+
+.radar-caption {
+  display:flex;
+  justify-content:space-between;
+  width:100%;
+  max-width:330px;
+  gap:8px;
+  margin-top:13px;
+  color:#75b995;
+  font:9px monospace;
+  letter-spacing:.07em;
+}
+
+/* NETWORK INFORMATION */
+
+.hud-information {
+  min-width:0;
+}
+
+.hud-system-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(0,245,160,.15);
+  color:#a5cbb5;
+  font:11px monospace;
+  letter-spacing:.12em;
+}
+
+.hud-indicator {
+  color:#00f5a0;
+  font-size:10px;
+}
+
+.hud-status-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:16px 0 21px;
+}
+
+.hud-status-card {
+  padding:15px;
+  min-width:0;
+  border:1px solid rgba(0,245,160,.17);
+  border-radius:9px;
+  background:rgba(0,245,160,.035);
+  transition:.25s;
+}
+
+.hud-status-card:hover {
+  border-color:#00f5a0;
+  background:rgba(0,245,160,.08);
+  box-shadow:0 0 17px rgba(0,245,160,.09);
+}
+
+.hud-label {
+  display:block;
+  color:#789d88;
+  font:9px monospace;
+  letter-spacing:.1em;
+  margin-bottom:9px;
+}
+
+.hud-status-card strong {
+  display:block;
+  color:#8dffc0;
+  font: bold 17px monospace;
+  text-shadow:0 0 12px rgba(0,245,160,.3);
+}
+
+.hud-status-card small {
+  display:block;
+  color:#789383;
+  font-size:10px;
+  margin-top:6px;
+}
+
+.hud-activity {
+  border-top:1px solid rgba(0,245,160,.15);
+  padding-top:14px;
+}
+
+.activity-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:#8edcb0;
+  font:10px monospace;
+  letter-spacing:.1em;
+  margin-bottom:12px;
+}
+
+.activity-heading span:last-child {
+  color:#547f65;
+}
+
+.activity-line {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 0;
+  border-bottom:1px solid rgba(0,245,160,.07);
+  color:#a1bda9;
+  font-size:10px;
+}
+
+.activity-line i {
+  flex:none;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#00f5a0;
+  box-shadow:0 0 9px #00f5a0;
+  animation:hudLivePulse 2s infinite;
+}
+
+.activity-line span {
+  flex:1;
+}
+
+.activity-line b {
+  color:#00e58b;
+  font:9px monospace;
+  letter-spacing:.08em;
+}
+
+/* FOOTER */
+
+.hud-footer {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  padding-top:14px;
+  border-top:1px solid rgba(0,245,160,.18);
+  color:#638c73;
+  font:9px monospace;
+  letter-spacing:.1em;
+}
+
+.hud-footer-light {
+  color:#00f5a0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:760px) {
+  .hud-main {
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
+  .radar {
+    width:min(78vw,300px);
+  }
+
+  .hud-information {
+    width:100%;
+  }
+}
+
+@media(max-width:420px) {
+  .siri-hud {padding:16px}
+  .hud-status-card {padding:11px}
+  .hud-status-card strong {font-size:14px}
+  .hud-footer {font-size:8px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .radar-sweep,
+  .radar-blip,
+  .live-dot,
+  .activity-line i {
+    animation:none!important;
+  }
+}
 </style>
 </head>
 
@@ -573,11 +992,138 @@ tbody tr:hover {
 <div id="loading">Checking administrator access and loading SIRI data...</div>
 
 <div id="app" hidden>
+
 <div class="notice">
 Figures represent records currently stored in SIRI. Student totals are registered SIRI profiles, not an independently verified University of Nairobi enrolment count.
 </div>
 
+<!-- SIRI ADVANCED INTELLIGENCE HUD -->
+<section class="siri-hud">
+
+  <div class="hud-top">
+    <div>
+      <div class="hud-eyebrow">SOBO // INTELLIGENCE NETWORK</div>
+      <h2>INTELLIGENCE HUD</h2>
+      <p>Institutional monitoring and research intelligence interface</p>
+    </div>
+
+    <div class="hud-live">
+      <span class="live-dot"></span>
+      SYSTEM ACTIVE
+    </div>
+  </div>
+
+  <div class="hud-main">
+
+    <div class="radar-container">
+      <div class="radar">
+        <div class="radar-ring ring-one"></div>
+        <div class="radar-ring ring-two"></div>
+        <div class="radar-ring ring-three"></div>
+
+        <div class="radar-cross horizontal"></div>
+        <div class="radar-cross vertical"></div>
+
+        <div class="radar-sweep"></div>
+
+        <div class="radar-center">
+          <span>SIRI</span>
+          <small>CORE</small>
+        </div>
+
+        <span class="radar-blip blip-one"></span>
+        <span class="radar-blip blip-two"></span>
+        <span class="radar-blip blip-three"></span>
+        <span class="radar-blip blip-four"></span>
+        <span class="radar-blip blip-five"></span>
+      </div>
+
+      <div class="radar-caption">
+        <span>RADAR VISUALIZATION</span>
+        <span>SCANNING SIMULATION</span>
+      </div>
+    </div>
+
+    <div class="hud-information">
+
+      <div class="hud-system-heading">
+        <span>NETWORK STATUS</span>
+        <span class="hud-indicator">● OPERATIONAL</span>
+      </div>
+
+      <div class="hud-status-grid">
+
+        <div class="hud-status-card">
+          <span class="hud-label">DATA PLATFORM</span>
+          <strong> SIRI </strong>
+          <small>Research intelligence hub</small>
+        </div>
+
+        <div class="hud-status-card">
+          <span class="hud-label">DATA ENVIRONMENT</span>
+          <strong>FIREBASE</strong>
+          <small>Connected data source</small>
+        </div>
+
+        <div class="hud-status-card">
+          <span class="hud-label">MONITORING MODE</span>
+          <strong>ACTIVE</strong>
+          <small>Dashboard visualization</small>
+        </div>
+
+        <div class="hud-status-card">
+          <span class="hud-label">REPORT ENGINE</span>
+          <strong>PDF READY</strong>
+          <small>On-demand report generation</small>
+        </div>
+
+      </div>
+
+      <div class="hud-activity">
+        <div class="activity-heading">
+          <span>INTELLIGENCE ACTIVITY</span>
+          <span>VISUAL FEED</span>
+        </div>
+
+        <div class="activity-line">
+          <i></i>
+          <span>Student intelligence monitoring</span>
+          <b>READY</b>
+        </div>
+
+        <div class="activity-line">
+          <i></i>
+          <span>Research records monitoring</span>
+          <b>READY</b>
+        </div>
+
+        <div class="activity-line">
+          <i></i>
+          <span>Poll and engagement analysis</span>
+          <b>READY</b>
+        </div>
+
+        <div class="activity-line">
+          <i></i>
+          <span>Issue tracking analysis</span>
+          <b>READY</b>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hud-footer">
+    <span>SOBO RESEARCH NETWORK</span>
+    <span>INTELLIGENCE INTERFACE // SIRI</span>
+    <span class="hud-footer-light">● SECURE VIEW</span>
+  </div>
+
+</section>
+<!-- END SIRI INTELLIGENCE HUD -->
+
 <h2 class="section-title">Institutional overview</h2>
+
 <div class="cards">
   <div class="card"><div class="metric-label">Registered student profiles</div><div class="metric-value" id="studentCount">0</div><div class="metric-note">Active profiles recorded in SIRI</div></div>
   <div class="card"><div class="metric-label">Research requests</div><div class="metric-value" id="requestCount">0</div><div class="metric-note">All submitted requests</div></div>
