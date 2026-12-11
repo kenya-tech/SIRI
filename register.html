@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,8 +90,7 @@
       font-weight: 600;
     }
 
-    input,
-    select {
+    input {
       width: 100%;
       min-height: 46px;
       padding: 12px 13px;
@@ -102,15 +102,9 @@
       font-size: 14px;
     }
 
-    input:focus,
-    select:focus {
+    input:focus {
       border-color: var(--green);
       box-shadow: 0 0 0 2px rgba(32,199,123,.12);
-    }
-
-    select option {
-      background: var(--navy-light);
-      color: var(--white);
     }
 
     .hint {
@@ -138,59 +132,6 @@
       color: var(--green-light);
       font-size: 11px;
       cursor: pointer;
-    }
-
-    .affiliation-heading {
-      margin-bottom: 8px;
-    }
-
-    .affiliation-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .affiliation-option {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin: 0;
-      padding: 13px 11px;
-      min-height: 45px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 8px;
-      background: rgba(3,15,28,.65);
-      color: #dce8f5;
-      font-size: 12px;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .affiliation-option:has(input:checked) {
-      border-color: var(--green);
-      background: rgba(32,199,123,.12);
-      color: var(--green-light);
-    }
-
-    .affiliation-option input {
-      width: 16px;
-      height: 16px;
-      min-height: auto;
-      margin: 0;
-      padding: 0;
-      accent-color: var(--green);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .affiliation-option input:disabled {
-      cursor: not-allowed;
-      opacity: .4;
-    }
-
-    #affiliationCount {
-      margin-top: 10px;
     }
 
     .message {
@@ -266,10 +207,6 @@
       .brand h1 {
         font-size: 26px;
       }
-
-      .affiliation-options {
-        grid-template-columns: 1fr 1fr;
-      }
     }
   </style>
 </head>
@@ -283,111 +220,29 @@
     <header class="brand">
       <h1>SIRI</h1>
       <p>SOBO Research &amp; Intelligence Hub</p>
-      <div class="subtitle">Student Registration</div>
-      <p>Register to access the SIRI platform.</p>
+      <div class="subtitle">Create Your Account</div>
+      <p>Choose a username to access the SIRI platform.</p>
     </header>
 
     <form id="registrationForm">
 
       <div class="form-group">
-        <label for="registrationNumber">Registration Number</label>
+        <label for="username">Preferred Username</label>
         <input
           type="text"
-          id="registrationNumber"
-          placeholder="Enter your registration number"
+          id="username"
+          placeholder="Choose a username"
+          minlength="3"
+          maxlength="20"
           autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
           required
         >
-      </div>
-
-      <div class="form-group">
-        <label for="year">Year of Study</label>
-        <select id="year" required>
-          <option value="">Select your year of study</option>
-          <option value="1">Year 1</option>
-          <option value="2">Year 2</option>
-          <option value="3">Year 3</option>
-          <option value="4">Year 4</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="course">Programme</label>
-        <select id="course" required>
-          <option value="">Select your programme</option>
-          <option value="B.Com">Bachelor of Commerce (B.Com)</option>
-          <option value="PPM">Project Planning and Management (PPM)</option>
-        </select>
-      </div>
-
-      <!-- ASSOCIATION AFFILIATION -->
-      <div class="form-group">
-        <div class="affiliation-heading">
-          <label>Association Affiliation</label>
-          <p class="hint">
-            Select at least one association. You may select a maximum of two.
-          </p>
-        </div>
-
-        <div class="affiliation-options" id="affiliationOptions">
-
-          <label class="affiliation-option">
-            <input type="checkbox" name="affiliations" value="FISA">
-            FISA
-          </label>
-
-          <label class="affiliation-option">
-            <input type="checkbox" name="affiliations" value="ASA">
-            ASA
-          </label>
-
-          <label class="affiliation-option">
-            <input type="checkbox" name="affiliations" value="MSA">
-            MSA
-          </label>
-
-          <label class="affiliation-option">
-            <input type="checkbox" name="affiliations" value="UNISA">
-            UNISA
-          </label>
-
-          <label class="affiliation-option">
-            <input type="checkbox" name="affiliations" value="PMSA">
-            PMSA
-          </label>
-
-          <label class="affiliation-option">
-            <input type="checkbox" name="affiliations" value="HRSA">
-            HRSA
-          </label>
-
-          <label class="affiliation-option">
-            <input type="checkbox" name="affiliations" value="BISSA">
-            BISSA
-          </label>
-
-          <label class="affiliation-option">
-            <input type="checkbox" name="affiliations" value="NONE">
-            Not affiliated
-          </label>
-
-        </div>
-
-        <p id="affiliationCount" class="hint">
-          0 of 2 associations selected.
+        <p class="hint">
+          Use 3–20 characters: letters, numbers, dots or underscores.
+          Your username must be unique.
         </p>
-      </div>
-
-      <div class="form-group">
-        <label for="phone">Phone Number</label>
-        <input
-          type="tel"
-          id="phone"
-          placeholder="07XXXXXXXX"
-          pattern="07[0-9]{8}"
-          maxlength="10"
-          required
-        >
       </div>
 
       <div class="form-group">
@@ -401,9 +256,11 @@
             autocomplete="new-password"
             required
           >
-          <button type="button" class="toggle-password" data-target="password">
-            Show
-          </button>
+          <button
+            type="button"
+            class="toggle-password"
+            data-target="password"
+          >Show</button>
         </div>
       </div>
 
@@ -418,9 +275,11 @@
             autocomplete="new-password"
             required
           >
-          <button type="button" class="toggle-password" data-target="confirmPassword">
-            Show
-          </button>
+          <button
+            type="button"
+            class="toggle-password"
+            data-target="confirmPassword"
+          >Show</button>
         </div>
       </div>
 
@@ -444,12 +303,12 @@
 
     import {
       createUserWithEmailAndPassword,
-      deleteUser
+      signInWithEmailAndPassword
     } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
     import {
       doc,
-      setDoc,
+      runTransaction,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 
@@ -457,46 +316,6 @@
     const form = document.getElementById("registrationForm");
     const button = document.getElementById("registerButton");
     const message = document.getElementById("message");
-
-    // ASSOCIATION SELECTION
-    const affiliationCheckboxes = [
-      ...document.querySelectorAll('input[name="affiliations"]')
-    ];
-
-    const affiliationCount = document.getElementById("affiliationCount");
-
-    function updateAffiliations() {
-      const selected = affiliationCheckboxes.filter(
-        checkbox => checkbox.checked
-      );
-
-      const hasNone = selected.some(
-        checkbox => checkbox.value === "NONE"
-      );
-
-      affiliationCheckboxes.forEach(checkbox => {
-        if (hasNone && checkbox.value !== "NONE") {
-          checkbox.disabled = true;
-        } else if (
-          !hasNone &&
-          checkbox.value === "NONE"
-        ) {
-          checkbox.disabled = selected.length > 0;
-        } else {
-          checkbox.disabled =
-            !checkbox.checked && selected.length >= 2;
-        }
-      });
-
-      affiliationCount.textContent =
-        `${selected.length} of 2 associations selected.`;
-    }
-
-    affiliationCheckboxes.forEach(checkbox => {
-      checkbox.addEventListener("change", updateAffiliations);
-    });
-
-    updateAffiliations();
 
 
     // PASSWORD VISIBILITY
@@ -538,7 +357,7 @@
             return destination.pathname + destination.search;
           }
         } catch (error) {
-          // Use the default destination.
+          // Use default destination.
         }
       }
 
@@ -546,11 +365,15 @@
     }
 
 
-    // INTERNAL EMAIL GENERATION
-    async function createInternalEmail(registrationNumber) {
-      const normalized = registrationNumber.trim().toUpperCase();
+    // NORMALIZE USERNAME
+    function normalizeUsername(username) {
+      return username.trim().toLowerCase();
+    }
 
-      const encoded = new TextEncoder().encode(normalized);
+
+    // GENERATE INTERNAL FIREBASE EMAIL
+    async function createInternalEmail(normalizedUsername) {
+      const encoded = new TextEncoder().encode(normalizedUsername);
 
       const hashBuffer = await crypto.subtle.digest("SHA-256", encoded);
 
@@ -560,7 +383,7 @@
         .map(byte => byte.toString(16).padStart(2, "0"))
         .join("");
 
-      return `student-${hashString}@accounts.siri.invalid`;
+      return `username-${hashString}@accounts.siri.invalid`;
     }
 
 
@@ -581,21 +404,11 @@
       message.className = "message";
       message.textContent = "";
 
-      const registrationNumber =
-        document.getElementById("registrationNumber").value.trim();
+      const usernameInput =
+        document.getElementById("username").value.trim();
 
-      const year =
-        document.getElementById("year").value;
-
-      const course =
-        document.getElementById("course").value;
-
-      const affiliations = affiliationCheckboxes
-        .filter(checkbox => checkbox.checked)
-        .map(checkbox => checkbox.value);
-
-      const phone =
-        document.getElementById("phone").value.trim();
+      const usernameNormalized =
+        normalizeUsername(usernameInput);
 
       const password =
         document.getElementById("password").value;
@@ -605,46 +418,9 @@
 
 
       // VALIDATION
-      if (!registrationNumber) {
-        showMessage("Enter your registration number.", "error");
-        return;
-      }
-
-      if (!["1", "2", "3", "4"].includes(year)) {
-        showMessage("Select your year of study.", "error");
-        return;
-      }
-
-      if (!["B.Com", "PPM"].includes(course)) {
-        showMessage("Select your programme.", "error");
-        return;
-      }
-
-      if (
-        affiliations.length < 1 ||
-        affiliations.length > 2
-      ) {
+      if (!/^[a-zA-Z0-9._]{3,20}$/.test(usernameInput)) {
         showMessage(
-          "Select at least one association and no more than two.",
-          "error"
-        );
-        return;
-      }
-
-      if (
-        affiliations.includes("NONE") &&
-        affiliations.length !== 1
-      ) {
-        showMessage(
-          "Not affiliated cannot be combined with another association.",
-          "error"
-        );
-        return;
-      }
-
-      if (!/^07[0-9]{8}$/.test(phone)) {
-        showMessage(
-          "Enter a valid phone number beginning with 07.",
+          "Username must be 3–20 characters and contain only letters, numbers, dots or underscores.",
           "error"
         );
         return;
@@ -664,44 +440,99 @@
       }
 
 
-      // CREATE ACCOUNT
       button.disabled = true;
       button.textContent = "Creating account...";
 
-      let createdUser = null;
-
       try {
         const internalEmail =
-          await createInternalEmail(registrationNumber);
+          await createInternalEmail(usernameNormalized);
 
-        const userCredential =
-          await createUserWithEmailAndPassword(
+        let userCredential;
+
+        // CREATE AUTH ACCOUNT.
+        // If an earlier attempt created the Auth account but failed
+        // while saving Firestore data, allow the same user to retry.
+        try {
+          userCredential = await createUserWithEmailAndPassword(
             auth,
             internalEmail,
             password
           );
-
-        createdUser = userCredential.user;
-
-
-        // SAVE REGISTRATION INFORMATION
-        await setDoc(
-          doc(db, "registrationRequests", createdUser.uid),
-          {
-            uid: createdUser.uid,
-            registrationNumber: registrationNumber,
-            year: Number(year),
-            course: course,
-            affiliations: affiliations,
-            phone: "+254" + phone.substring(1),
-            status: "active",
-            createdAt: serverTimestamp()
+        } catch (error) {
+          if (error.code === "auth/email-already-in-use") {
+            userCredential = await signInWithEmailAndPassword(
+              auth,
+              internalEmail,
+              password
+            );
+          } else {
+            throw error;
           }
+        }
+
+        const user = userCredential.user;
+
+        const usernameRef = doc(
+          db,
+          "usernames",
+          usernameNormalized
+        );
+
+        const profileRef = doc(
+          db,
+          "registrationRequests",
+          user.uid
         );
 
 
+        // RESERVE USERNAME AND CREATE PROFILE ATOMICALLY.
+        await runTransaction(db, async transaction => {
+          const usernameSnapshot =
+            await transaction.get(usernameRef);
+
+          const profileSnapshot =
+            await transaction.get(profileRef);
+
+          if (usernameSnapshot.exists()) {
+            const existingUsername = usernameSnapshot.data();
+
+            if (existingUsername.uid !== user.uid) {
+              throw new Error("SIRI_USERNAME_TAKEN");
+            }
+          }
+
+          if (profileSnapshot.exists()) {
+            const existingProfile = profileSnapshot.data();
+
+            if (
+              existingProfile.usernameNormalized === usernameNormalized
+            ) {
+              throw new Error("SIRI_ACCOUNT_ALREADY_REGISTERED");
+            }
+
+            throw new Error("SIRI_PROFILE_ALREADY_EXISTS");
+          }
+
+          transaction.set(usernameRef, {
+            uid: user.uid,
+            username: usernameInput,
+            usernameNormalized: usernameNormalized,
+            createdAt: serverTimestamp()
+          });
+
+          transaction.set(profileRef, {
+            uid: user.uid,
+            username: usernameInput,
+            usernameNormalized: usernameNormalized,
+            profileCompleted: false,
+            status: "active",
+            createdAt: serverTimestamp()
+          });
+        });
+
+
         showMessage(
-          "Registration successful. Redirecting...",
+          "Your SIRI account has been created successfully. Redirecting...",
           "success"
         );
 
@@ -710,21 +541,18 @@
       } catch (error) {
         console.error("Registration error:", error);
 
-        // CLEAN UP AUTH ACCOUNT IF PROFILE CREATION FAILS
-        if (createdUser) {
-          try {
-            await deleteUser(createdUser);
-          } catch (cleanupError) {
-            console.error("Account cleanup error:", cleanupError);
-          }
-        }
-
         let errorMessage =
           "Registration failed. Please try again.";
 
-        if (error.code === "auth/email-already-in-use") {
+        if (error.message === "SIRI_USERNAME_TAKEN") {
           errorMessage =
-            "This registration number may already be registered. Please log in.";
+            "That username is already taken. Please choose another.";
+        } else if (
+          error.message === "SIRI_ACCOUNT_ALREADY_REGISTERED" ||
+          error.message === "SIRI_PROFILE_ALREADY_EXISTS"
+        ) {
+          errorMessage =
+            "An account already exists with these details. Please log in instead.";
         } else if (error.code === "auth/weak-password") {
           errorMessage =
             "Your password is too weak. Use at least 8 characters.";
@@ -736,12 +564,17 @@
           error.code === "firestore/permission-denied"
         ) {
           errorMessage =
-            "Your registration could not be saved. Please contact the SIRI administrator.";
+            "The database rules have not yet been updated for username registration. No existing account or historical data has been deleted.";
         } else if (
           error.code === "auth/network-request-failed"
         ) {
           errorMessage =
             "Network error. Check your internet connection and try again.";
+        } else if (
+          error.code === "auth/invalid-credential"
+        ) {
+          errorMessage =
+            "An account with this username may already exist. Check your password or log in.";
         }
 
         showMessage(errorMessage, "error");
