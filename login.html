@@ -460,17 +460,19 @@ footer {
 
     <form id="loginForm">
 
-      <label for="registrationNumber">
-        University Registration Number
+      <label for="username">
+        Username or University Registration Number
       </label>
 
       <div class="input-wrap">
         <input
           type="text"
-          id="registrationNumber"
-          placeholder="Enter your registration number"
+          id="username"
+          placeholder="Enter your username"
           required
           autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
         >
       </div>
 
@@ -542,6 +544,7 @@ import {
   signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
+
 const form = document.getElementById("loginForm");
 const message = document.getElementById("message");
 const button = document.getElementById("loginButton");
@@ -551,6 +554,7 @@ const togglePassword = document.getElementById("togglePassword");
 const transmission = document.getElementById("transmission");
 const transmissionStatus = document.getElementById("transmissionStatus");
 const lightExplosion = document.getElementById("lightExplosion");
+
 
 /*
   Validate the return destination.
@@ -591,8 +595,9 @@ function getLoginDestination() {
 
 const loginDestination = getLoginDestination();
 
+
 /*
-  If the student needs to register, preserve the poll destination.
+  Preserve the poll destination when going to registration.
 */
 
 const registerLink = document.getElementById("registerLink");
@@ -605,8 +610,39 @@ if (loginDestination !== "dashboard.html") {
 
 }
 
-// Match the registration page's identifier-generation method.
-async function generateLoginEmail(registrationNumber) {
+
+/*
+  New username-based Firebase email.
+
+  This must match the username hashing method used
+  in register.html.
+*/
+
+async function generateUsernameEmail(username) {
+
+  const normalized = username.trim().toLowerCase();
+
+  const data = new TextEncoder().encode(normalized);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+
+  const hashArray = Array.from(new Uint8Array(hash));
+
+  const hashString = hashArray
+    .map(byte => byte.toString(16).padStart(2, "0"))
+    .join("");
+
+  return `username-${hashString}@accounts.siri.invalid`;
+}
+
+
+/*
+  Legacy email generation.
+
+  This exactly preserves the old registration-number
+  normalization and hashing method.
+*/
+
+async function generateLegacyEmail(registrationNumber) {
 
   const normalized = registrationNumber
     .trim()
@@ -625,7 +661,11 @@ async function generateLoginEmail(registrationNumber) {
   return `student-${hashString}@accounts.siri.invalid`;
 }
 
-// Password visibility
+
+/*
+  Password visibility.
+*/
+
 togglePassword.addEventListener("click", () => {
 
   const isPassword = passwordInput.type === "password";
@@ -635,7 +675,11 @@ togglePassword.addEventListener("click", () => {
 
 });
 
-// Electric data particles
+
+/*
+  Animated data particles.
+*/
+
 function launchDataParticles() {
 
   for (let i = 0; i < 65; i++) {
@@ -654,7 +698,11 @@ function launchDataParticles() {
   }
 }
 
-// Successful login entrance sequence
+
+/*
+  Successful login entrance sequence.
+*/
+
 async function playEntranceTransition() {
 
   transmission.classList.add("active");
@@ -679,17 +727,26 @@ async function playEntranceTransition() {
 
   await new Promise(resolve => setTimeout(resolve, 500));
 
-  // Return to the original poll, or dashboard for normal login.
   window.location.href = loginDestination;
 }
 
-// Login
-form.addEventListener("submit", async (event) => {
+
+/*
+  Attempt username login first.
+
+  If Firebase reports invalid credentials, try the
+  old registration-number-based account.
+
+  Network, rate-limit and other errors are not treated
+  as evidence that the legacy login should be attempted.
+*/
+
+form.addEventListener("submit", async event => {
 
   event.preventDefault();
 
-  const registrationNumber =
-    document.getElementById("registrationNumber").value;
+  const identifier =
+    document.getElementById("username").value.trim();
 
   const password = passwordInput.value;
 
@@ -701,18 +758,73 @@ form.addEventListener("submit", async (event) => {
 
   try {
 
-    if (!registrationNumber.trim()) {
-      throw new Error("Enter your registration number.");
+    if (!identifier) {
+      throw new Error("Enter your username or registration number.");
     }
 
-    const loginEmail =
-      await generateLoginEmail(registrationNumber);
+    let loginSucceeded = false;
+    let lastError = null;
 
-    await signInWithEmailAndPassword(
-      auth,
-      loginEmail,
-      password
-    );
+
+    // FIRST: NEW USERNAME LOGIN
+    try {
+
+      const usernameEmail =
+        await generateUsernameEmail(identifier);
+
+      await signInWithEmailAndPassword(
+        auth,
+        usernameEmail,
+        password
+      );
+
+      loginSucceeded = true;
+
+    } catch (error) {
+
+      lastError = error;
+
+      const canTryLegacy = [
+        "auth/invalid-credential",
+        "auth/wrong-password",
+        "auth/user-not-found"
+      ].includes(error.code);
+
+      if (!canTryLegacy) {
+        throw error;
+      }
+    }
+
+
+    // SECOND: EXISTING REGISTRATION-NUMBER LOGIN
+    if (!loginSucceeded) {
+
+      try {
+
+        const legacyEmail =
+          await generateLegacyEmail(identifier);
+
+        await signInWithEmailAndPassword(
+          auth,
+          legacyEmail,
+          password
+        );
+
+        loginSucceeded = true;
+
+      } catch (legacyError) {
+
+        console.error("Legacy login failed:", legacyError);
+
+        throw legacyError;
+      }
+    }
+
+
+    if (!loginSucceeded) {
+      throw lastError || new Error("Unable to sign in.");
+    }
+
 
     message.style.color = "#00d68f";
     message.textContent = "Authentication successful.";
@@ -723,7 +835,7 @@ form.addEventListener("submit", async (event) => {
 
   } catch (error) {
 
-    console.error(error);
+    console.error("Login error:", error);
 
     if (
       error.code === "auth/invalid-credential" ||
@@ -732,12 +844,17 @@ form.addEventListener("submit", async (event) => {
     ) {
 
       message.textContent =
-        "Incorrect registration number or password.";
+        "Incorrect username or registration number, or password.";
 
     } else if (error.code === "auth/too-many-requests") {
 
       message.textContent =
         "Too many attempts. Please try again later.";
+
+    } else if (error.code === "auth/network-request-failed") {
+
+      message.textContent =
+        "Network error. Check your internet connection and try again.";
 
     } else {
 
